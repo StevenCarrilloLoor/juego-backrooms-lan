@@ -1,0 +1,4 @@
+# Configuracion de distribucion. Sin acciones automaticas de prueba.
+puerto=7777
+jugadores=4
+diagnostico=0

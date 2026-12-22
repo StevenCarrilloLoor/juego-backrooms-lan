@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <AssemblyName>Escape LAN - Instalar y jugar</AssemblyName><Version>0.3.1</Version>
+    <PublishSingleFile>true</PublishSingleFile><SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier><IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <ApplicationIcon>..\..\recursos\logo.ico</ApplicationIcon><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup><EmbeddedResource Include="Payload.zip" LogicalName="ETBLAN.Payload.zip" />
+    <EmbeddedResource Include="..\LEEME.txt" LogicalName="ETBLAN.LEEME.txt" />
+    <EmbeddedResource Include="..\..\recursos\logo.ico" LogicalName="ETBLAN.logo.ico" />
+    <EmbeddedResource Include="Recursos\BarlowCondensed-SemiBold.ttf" LogicalName="ETBLAN.Barlow.ttf" /></ItemGroup>
+</Project>

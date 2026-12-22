@@ -1,0 +1,96 @@
+﻿ESCAPE THE BACKROOMS LAN 0.3.1
+Juega con tus amigos por la red de casa o por una VPN (ZeroTier, Tailscale o Radmin VPN).
+Probado en Escape the Backrooms 1.6.0 (5424), de Steam. Para PC, hasta 4 jugadores.
+
+SOLO AÑADE ARCHIVOS: no reemplaza ninguno del juego ni toca tus partidas, y se quita con un botón.
+Si ya usas otros mods de UE4SS, lo único que cambia es su lista (mods.txt): añade una línea y guarda una copia.
+
+INSTALAR (cada jugador en su PC)
+1. Extrae este ZIP en cualquier carpeta. No lo copies dentro del juego.
+2. Cierra Escape the Backrooms.
+3. Abre "Escape LAN - Instalar y jugar.exe". No está firmado: si Windows dice "Windows protegió su PC",
+   pulsa "Más información" y "Ejecutar de todas formas".
+4. Mira que la "Carpeta del juego" sea la tuya, la que contiene Backrooms.exe. Por ejemplo:
+      C:\Program Files (x86)\Steam\steamapps\common\EscapeTheBackrooms
+   Si no aparece: en Steam, clic derecho en el juego > Administrar > Explorar archivos locales
+   (o Ver archivos locales). Copia esa ruta y pégala en la casilla, o búscala con "Elegir la carpeta".
+5. Pulsa "Instalar el mod". Al terminar dice "Listo para jugar".
+   Si tu versión del juego no está entre las probadas, te avisa y tú decides.
+
+Así queda, dentro de la carpeta del juego:
+   EscapeTheBackrooms\Binaries\Win64\
+      dwmapi.dll                  (nuevo: cargador de mods)
+      ue4ss\                      (nuevo: archivos del cargador)
+      ue4ss\Mods\mods.txt         (lista de mods, con la línea "ETBLAN : 1")
+      ue4ss\Mods\ETBLAN\          (este mod)
+   Respaldos-ETBLAN\              (copia de lo que se cambia en cada operación)
+
+COMPROBAR QUE FUNCIONA
+Abre el juego: en el menú principal, a la derecha, sale el panel "JUGAR POR LAN / VPN".
+Si el juego enseña antes un aviso o su contrato de licencia, ciérralo primero: tapa el panel.
+
+JUGAR
+1. Todos se conectan a la misma red: la de casa o la misma VPN.
+2. Quien crea la sala pulsa CREAR SALA LAN (F7) y pasa su dirección a los demás.
+   El botón "Ver mi dirección" del instalador la enseña: pulsa "Copiar" en la red que compartes con ellos.
+   Si Windows pregunta si permites el juego en la red, marca las redes privadas y las públicas.
+3. Los demás escriben esa dirección, por ejemplo 10.147.20.5, y pulsan UNIRSE POR IP (F8).
+4. En la sala, los que entraron pulsan "Ready up" ("Preparado"). Quien la creó elige su partida, o crea una
+   nueva con un nombre, y pulsa "Start game" ("Empezar partida").
+Quien se salga puede volver a entrar en la partida en curso con la misma dirección.
+127.0.0.1 es siempre tu propio PC: no sirve para tus amigos. Las direcciones 25.x (Hamachi) no valen.
+
+SI ALGO FALLA
+- No sale el panel: abre el instalador. Si falta algo, lo dice y lo arregla el botón "Reparar". Si vuelve a
+  pasar, puede que el antivirus haya quitado dwmapi.dll o UE4SS.dll: en Seguridad de Windows >
+  Protección contra virus y amenazas > Historial de protección, busca esos nombres,
+  elige Acciones > Restaurar y pulsa "Reparar". Hazlo solo si el mod te lo pasó alguien de confianza.
+  Si dice "El mod está desactivado", pulsa "Activar el mod". Si dice "Listo para jugar", cierra los avisos
+  del juego y vuelve al menú principal; si sigue sin salir, entra en "Ver detalles", pulsa "Copiar los
+  detalles" y envíaselos a quien te pasó el mod.
+- El juego no abre, o dejó de abrir tras una actualización: pulsa "Desinstalar"; si te pregunta por el cargador
+  de mods, marca que también se quite. Si sigue sin abrir, saca dwmapi.dll de
+  EscapeTheBackrooms\Binaries\Win64 y guárdalo en otro sitio: así el juego abre sin ningún mod.
+  Como último paso, en Steam: clic derecho en el juego > Propiedades > Archivos instalados > Verificar integridad.
+- Un botón del panel no responde: cierra cualquier aviso del juego y pulsa otra vez, o usa F7 y F8.
+- "Hay un archivo bloqueado": está abierto en otro programa o marcado como "Solo lectura". Ciérralo, o
+  quita esa marca en Propiedades, y repite. No se ha cambiado nada.
+- "No se pudo terminar": Windows no dejó escribir en la carpeta del juego, y quedó como estaba. Cierra Steam y repite.
+  Si sigue igual, puede ser tu antivirus: permite "Escape LAN - Instalar y jugar.exe" en él. Para pedir ayuda, pulsa
+  "Ver detalles" y luego "Copiar los detalles".
+- "Quedó a medias": Windows no dejó terminar ni devolver algún archivo. Reinicia el PC, abre el instalador y repite.
+  La copia de lo anterior está en la carpeta Respaldos-ETBLAN del juego.
+- "Tus mods están en otra carpeta": tu UE4SS-settings.ini manda los mods a otro sitio y este no se cargaría. Si no usas
+  otros mods, borra ese valor (ModsFolderPath o ControllingModsTxt), guarda el archivo y pulsa "Comprobar de nuevo".
+- "Ya usas otro cargador de mods": ya hay un dwmapi.dll o un UE4SS distinto y no se toca. Si no usas otros
+  mods, saca de Binaries\Win64 lo que haya de esta lista: dwmapi.dll, UE4SS.dll, override.txt y la carpeta ue4ss.
+  Guárdalo en otro sitio y vuelve a instalar. Si los usas, no instales este encima.
+- "No se abrió la sala": otro programa usa el puerto UDP 7777. Ciérralo, o cambia el puerto en
+  ue4ss\Mods\ETBLAN\config.txt (por ejemplo puerto=7800) y vuelve a abrir el juego. Los demás escribirán
+  dirección:puerto, por ejemplo 10.147.20.5:7800.
+- Un amigo no puede entrar: crea la sala antes, revisen la dirección, que estén en la misma VPN y que el
+  juego sea de la misma versión. Si todo eso está bien, falta el permiso del cortafuegos en el PC de
+  quien crea la sala: en el menú Inicio escribe "Permitir una aplicación a través de Firewall de Windows", pulsa
+  "Cambiar la configuración" y marca el juego en Privada y en Pública (Windows suele tratar las VPN como públicas).
+  Si no está en la lista: "Permitir otra aplicación", "Examinar" y elige Backrooms-Win64-Shipping.exe, en
+  EscapeTheBackrooms\EscapeTheBackrooms\Binaries\Win64. No hace falta apagar el cortafuegos ni abrir puertos
+  del router.
+- Faltan nombres en la lista de la sala: es normal, los jugadores sí están conectados.
+
+ACTUALIZAR
+Cierra el juego, abre el instalador nuevo y pulsa "Actualizar a la 0.3.1". No hace falta desinstalar antes la 0.3.0.
+Se conservan tu config.txt y UE4SS-settings.ini, y queda una copia de lo anterior en Respaldos-ETBLAN.
+
+QUITAR
+- "Desactivar el mod": el juego abre sin el panel; el mod sigue instalado. Vuelve con "Activar el mod".
+- "Desinstalar": quita el mod, y también el cargador si lo puso este instalador y no tienes otros mods. Si no sabe
+  quién lo puso, te pregunta. Lo quitado queda en Respaldos-ETBLAN, que puedes borrar cuando quieras.
+- A mano, con el juego cerrado, en EscapeTheBackrooms\Binaries\Win64: sin otros mods, borra dwmapi.dll y la
+  carpeta ue4ss. Con otros mods, borra solo ue4ss\Mods\ETBLAN y la línea "ETBLAN : 1" de ue4ss\Mods\mods.txt.
+
+SIN PROBAR: desde otro PC a través de una VPN, con 3 o 4 jugadores, todos los niveles, la voz y los logros.
+
+CRÉDITOS: cargador UE4SS-ETB 1.3.0, licencia MIT (LICENCIA-UE4SS.txt). Letra Barlow Condensed, licencia OFL
+(LICENCIA-Barlow.txt).
+https://github.com/EscapeTheBackroomsCommunity/UE4SS/releases/tag/1.3.0
+Mod no oficial, sin relación con los autores del juego.

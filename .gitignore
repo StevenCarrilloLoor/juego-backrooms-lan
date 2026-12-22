@@ -1,0 +1,18 @@
+# Lista blanca: solo se sube lo que se nombra aquí. Lo demás (investigación, registros, respaldos, el paquete compilado y
+# una carpeta con enlaces al juego instalado) es de este PC.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/build.ps1
+!/docs/
+!/recursos/
+!/src/
+/src/Probe/
+/src/mods.txt
+/src/probe-mods.txt
+/src/Launcher/Payload.zip
+/recursos/dibujo/icono/
+bin/
+obj/
+__pycache__/
