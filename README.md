@@ -24,7 +24,8 @@ Lo hace **cada jugador** en su PC. Todos necesitan el mod y la misma versión de
    dentro del juego. «Source code» no es el instalador: es el código.
 2. Cierra Escape the Backrooms.
 3. Abre `Escape LAN - Instalar y jugar.exe`. El programa no está firmado: si Windows dice «Windows protegió su PC», pulsa
-   **Más información** y luego **Ejecutar de todas formas**.
+   **Más información** y luego **Ejecutar de todas formas**. Si en su lugar avisa de que no se puede comprobar el fabricante (o
+   «editor»), pulsa **Ejecutar**.
 4. Mira que la **Carpeta del juego** sea la tuya. Suele encontrarla sola; es la que contiene `Backrooms.exe`:
 
    ```
