@@ -90,7 +90,7 @@ static class Program
     static (string Key, string Hash) lastBuild;
     public static Build? TestedBuild(string bin)
     {
-        var exe = new FileInfo(Path.Combine(bin, "Backrooms-Win64-Shipping.exe")); var key = exe.FullName + "|" + exe.Length + "|" + exe.LastWriteTimeUtc.Ticks;
+        var exe = new FileInfo(Path.Larga(Path.Combine(bin, "Backrooms-Win64-Shipping.exe"))); var key = exe.FullName + "|" + exe.Length + "|" + exe.LastWriteTimeUtc.Ticks;
         var last = lastBuild; if (last.Key != key) { using var s = exe.OpenRead(); lastBuild = last = (key, Convert.ToHexString(SHA256.HashData(s))); }
         return TestedBuilds.GetValueOrDefault(last.Hash);
     }
@@ -118,7 +118,7 @@ static class Program
         var (enc, bom) = raw switch
         {
             [0xFF, 0xFE, ..] => (Encoding.Unicode, 2), [0xFE, 0xFF, ..] => (Encoding.BigEndianUnicode, 2),
-            [0xEF, 0xBB, 0xBF, ..] => (Encoding.Latin1, 3), _ => (Encoding.Latin1, 0),
+            [0xEF, 0xBB, 0xBF, ..] => (Compat.Latin1, 3), _ => (Compat.Latin1, 0),
         };
         return (enc, bom, enc.GetString(raw, bom, raw.Length - bom));
     }
@@ -127,7 +127,7 @@ static class Program
     public static byte[] SetEnabled(byte[]? old, bool? enabled)
     {
         old ??= []; var (enc, bom, text) = Decode(old);
-        if (!enc.GetBytes(text).SequenceEqual(old[bom..]) || bom != 2 && text.Contains('\0'))
+        if (!enc.GetBytes(text).SequenceEqual(old.Skip(bom)) || bom != 2 && text.Contains('\0'))
             return enabled == null ? old : throw new Refusal(Why.List, "Tu lista de mods (" + ModList + ") no es un archivo de texto normal. Ábrela con el Bloc de notas, guárdala con la codificación UTF-8 y vuelve a pulsar el botón. No se ha cambiado nada.");
         var eol = text.Contains('\n') && !text.Contains("\r\n") ? "\n" : "\r\n";
         if (enabled is bool on)
@@ -143,7 +143,7 @@ static class Program
                 if (!m.Groups[1].Success && start > 0) start -= start > 1 && text[start - 2] == '\r' ? 2 : 1; // era la última, sin salto al final
                 text = text.Remove(start, m.Index + m.Length - start);
             }
-        return [.. old[..bom], .. enc.GetBytes(text)];
+        return [.. old.Take(bom), .. enc.GetBytes(text)];
     }
     // Todo archivo del juego se lee por aquí: si otro programa lo tiene cerrado incluso para leer, se dice cuál es en vez del mensaje de Windows.
     static byte[] Bytes(string file)
@@ -389,7 +389,7 @@ static class Program
     {
         var bases = new List<string> { @"C:\Program Files (x86)\Steam" };
         var steam = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam")?.GetValue("SteamPath") as string;
-        if (!string.IsNullOrWhiteSpace(steam)) bases.Add(steam);
+        if (!string.IsNullOrWhiteSpace(steam)) bases.Add(steam!);
         foreach (var b in bases.ToArray())
         {
             var file = Path.Combine(b, @"steamapps\libraryfolders.vdf");
@@ -460,7 +460,7 @@ static class Program
         Assert(SetEnabled(enabled, true).SequenceEqual(enabled)); Assert(SetEnabled(list, null).SequenceEqual(Utf("OtroMod : 1\r\n")));
         Assert(SetEnabled(Utf("ETBLAN : 1\nOtro : 1\nETBLAN : 1"), false).SequenceEqual(Utf("ETBLAN : 0\nOtro : 1\n")));
         foreach (var original in new byte[][] { [], Utf("Otro : 1"), Utf("; nota\nOtro : 1\n\n\n"), [0xEF, 0xBB, 0xBF, .. Utf("Vuelo Rápido : 1\r\n")],
-            Encoding.Latin1.GetBytes("Vuelo Rápido : 1\r\n"), [0xFF, 0xFE, .. Encoding.Unicode.GetBytes("Vuelo Rápido : 1\r\n")] })
+            Compat.Latin1.GetBytes("Vuelo Rápido : 1\r\n"), [0xFF, 0xFE, .. Encoding.Unicode.GetBytes("Vuelo Rápido : 1\r\n")] })
         { step = "lista de mods: ida y vuelta " + Convert.ToHexString(original); var on = SetEnabled(original, true); Assert(on.Length > original.Length && Entry.IsMatch(Decode(on).Text)); Assert(SetEnabled(on, null).SequenceEqual(original)); }
         var dir = Path.Combine(Path.GetTempPath(), "ETBLAN-test-" + Guid.NewGuid().ToString("N")); var bin = Path.Combine(dir, "bin"); Directory.CreateDirectory(bin);
         try

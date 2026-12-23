@@ -1,15 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Framework 4.8 ya viene con Windows 10 y 11: así es un solo .exe de 8 MB que se baja y se abre, sin DLL ni .config al lado. Compat.cs
+       pone lo que le falta. El nombre del .exe va sin espacios porque GitHub los cambia. -->
   <PropertyGroup>
-    <OutputType>WinExe</OutputType><TargetFramework>net9.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>13</LangVersion><PlatformTarget>x64</PlatformTarget>
     <UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
-    <AssemblyName>Escape LAN - Instalar y jugar</AssemblyName><Version>0.3.1</Version>
-    <PublishSingleFile>true</PublishSingleFile><SelfContained>true</SelfContained>
-    <RuntimeIdentifier>win-x64</RuntimeIdentifier><IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
-    <DebugType>none</DebugType>
-    <ApplicationIcon>..\..\recursos\logo.ico</ApplicationIcon><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>Escape-LAN-Instalar</AssemblyName><RootNamespace>EtbLan</RootNamespace><Version>0.3.1</Version>
+    <AssemblyTitle>Escape LAN - Instalar y jugar</AssemblyTitle><Product>$(AssemblyTitle)</Product><Company>$(AssemblyTitle)</Company>
+    <DebugType>none</DebugType><Deterministic>true</Deterministic><IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime><AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <ApplicationIcon>..\..\recursos\logo.ico</ApplicationIcon><ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup><EmbeddedResource Include="Payload.zip" LogicalName="ETBLAN.Payload.zip" />
     <EmbeddedResource Include="..\LEEME.txt" LogicalName="ETBLAN.LEEME.txt" />
     <EmbeddedResource Include="..\..\recursos\logo.ico" LogicalName="ETBLAN.logo.ico" />
     <EmbeddedResource Include="Recursos\BarlowCondensed-SemiBold.ttf" LogicalName="ETBLAN.Barlow.ttf" /></ItemGroup>
+  <ItemGroup><Reference Include="System.IO.Compression" /><Using Remove="System.Net.Http" />
+    <!-- Solo para compilar: las definiciones de .NET Framework, y las piezas del compilador (record, required, rangos) que 4.8 no trae. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" /></ItemGroup>
 </Project>

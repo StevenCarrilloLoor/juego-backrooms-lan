@@ -19,7 +19,7 @@ static class Paleta
         OcupadoFondo = C(0x8C7A3C, SystemColors.Window), OcupadoTexto = C(0xFFF9DC, SystemColors.GrayText), PieEncima = C(0xD3B24B, SystemColors.Window);
     public static Color Mezcla(int a, int b, float t)
     {
-        int M(int d) { var x = a >> d & 255; var y = b >> d & 255; return (int)Math.Round(x + (y - x) * Math.Clamp(t, 0, 1)); }
+        int M(int d) { var x = a >> d & 255; var y = b >> d & 255; return (int)Math.Round(x + (y - x) * Compat.Clamp(t, 0, 1)); }
         return Color.FromArgb(M(16), M(8), M(0));
     }
 }
@@ -131,7 +131,7 @@ sealed class Pasillo : Control
         var ahora = Environment.TickCount64; var quieto = true;
         for (var i = 0; i < 3; i++)
         {
-            if (luz[i] == hasta[i]) continue; var sube = hasta[i] > desde[i]; var t = Math.Clamp((ahora - empieza[i]) / (float)(sube ? Encender : Apagar), 0, 1);
+            if (luz[i] == hasta[i]) continue; var sube = hasta[i] > desde[i]; var t = Compat.Clamp((ahora - empieza[i]) / (float)(sube ? Encender : Apagar), 0, 1);
             // Un solo titubeo al encender, como un fluorescente: menos de tres destellos por segundo.
             var k = !sube ? t : t < .3f ? t / .3f * .9f : t < .42f ? .9f - (t - .3f) / .12f * .65f : t < .6f ? .25f + (t - .42f) / .18f * .75f : 1;
             luz[i] = t >= 1 ? hasta[i] : desde[i] + (hasta[i] - desde[i]) * k; if (t < 1) quieto = false;
@@ -146,7 +146,7 @@ sealed class Pasillo : Control
         ["fondo"] = (0xD9B954, 0x262010, 0x5A2A10), ["hueco"] = (0x6B5720, 0x0D0B05, 0x120A05), ["raya"] = (0xC9A640, 0x463C19, 0x472C14),
     };
     Color Tono(string k, float l) => Paleta.Mezcla(alarma ? tono[k].Mal : tono[k].Off, tono[k].On, l);
-    static Color Alfa(Color c, double a) => Color.FromArgb((int)(Math.Clamp(a, 0, 1) * 255), c);
+    static Color Alfa(Color c, double a) => Color.FromArgb((int)(Compat.Clamp(a, 0, 1) * 255), c);
 
     protected override void OnPaint(PaintEventArgs e)
     {

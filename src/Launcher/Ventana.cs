@@ -30,7 +30,7 @@ sealed class Ventana : Form, IMessageFilter
     List<Program.Net>? redesDemo; string? puertoDemo;
 
     [DllImport("user32.dll")] static extern bool SystemParametersInfo(uint action, uint param, ref int value, uint ini);
-    [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, IntPtr l);
+    [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, nint w, nint l);
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int size);
     static bool capturando;
     // La opción «Efectos de animación» de Windows. Sin ella, las luces cambian de golpe y nada gira.
@@ -85,7 +85,7 @@ sealed class Ventana : Form, IMessageFilter
         cuerpo.SuspendLayout(); var barra = SystemInformation.GetVerticalScrollBarWidthForDpi((int)(96 * S));
         int Necesita(int ancho) => E(22) + contenido!.Alto(ancho - E(64)) + (vista.Carpeta ? E(24) + E(44) : 0) + E(20);
         // Si el contenido no cabe, primero encoge el pasillo; si aun así no cabe, se puede bajar.
-        var falta = Necesita(w); var hv = Math.Clamp(h - hp - falta, E(156), E(216)); var baja = falta > h - hp - hv; if (baja) falta = Necesita(w - barra);
+        var falta = Necesita(w); var hv = Compat.Clamp(h - hp - falta, E(156), E(216)); var baja = falta > h - hp - hv; if (baja) falta = Necesita(w - barra);
         pasillo.SetBounds(0, 0, w, hv); cuerpo.SetBounds(0, hv, w, h - hv - hp); pie.SetBounds(0, h - hp, w, hp); pie.Visible = hp > 0;
         cuerpo.AutoScrollMinSize = baja ? new Size(0, falta) : Size.Empty; var util = (baja ? w - barra : w) - E(64); var y0 = cuerpo.AutoScrollPosition.Y;
         contenido!.Poner(E(32), y0 + E(22), util, contenido.Alto(util));
@@ -219,7 +219,7 @@ sealed class Ventana : Form, IMessageFilter
     static void Guia()
     {
         try { var f = Path.Combine(Path.GetTempPath(), "Escape LAN - LEEME.txt"); File.WriteAllText(f, Program.Resource("ETBLAN.LEEME.txt"), System.Text.Encoding.UTF8); Abrir(f); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { MessageBox.Show("No se pudo abrir la guía. Está también en LEEME.txt, junto a este programa.\r\n\r\n" + e.Message, "Escape LAN"); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { MessageBox.Show("No se pudo abrir la guía. La misma ayuda está en github.com/StevenCarrilloLoor/juego-backrooms-lan\r\n\r\n" + e.Message, "Escape LAN"); }
     }
     static void Copiar(string t, Boton b, IEnumerable<Boton> otros) { try { Clipboard.SetText(t); foreach (var o in otros) o.Hecho = o == b; } catch (ExternalException) { MessageBox.Show("Otro programa está usando el portapapeles. Vuelve a pulsar «Copiar».", "Escape LAN"); } }
 

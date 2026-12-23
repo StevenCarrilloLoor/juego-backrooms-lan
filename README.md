@@ -4,7 +4,10 @@ Juega a **Escape the Backrooms** con tus amigos por la red de casa o por una VPN
 pasar por el multijugador en línea del juego. Añade un panel al menú principal para crear una sala o entrar con una
 dirección IP. Para PC con Windows, hasta 4 jugadores.
 
-**[Descargar la última versión](../../releases/latest)**
+### [Descargar el instalador](https://github.com/StevenCarrilloLoor/juego-backrooms-lan/releases/latest/download/Escape-LAN-Instalar.exe)
+
+Para Windows 10 y 11 y el juego de Steam. Es un solo archivo de 7 MB: se descarga, se abre y listo. Este enlace baja siempre la última
+versión. No uses el botón verde *Code*: baja el código, no el instalador.
 
 ![El instalador cuando ya está todo listo: «Listo para jugar», el botón «Iniciar el juego» y los pasos para jugar juntos](docs/instalador.png)
 
@@ -20,12 +23,12 @@ UE4SS, lo único que cambia es su lista (`mods.txt`): añade una línea y guarda
 
 Lo hace **cada jugador** en su PC. Todos necesitan el mod y la misma versión del juego.
 
-1. En la [última versión](../../releases/latest), descarga `Escape-LAN-0.3.1.zip` y extráelo en cualquier carpeta. No lo copies
-   dentro del juego. «Source code» no es el instalador: es el código.
+1. **Descarga** `Escape-LAN-Instalar.exe` con el enlace de arriba. Si el navegador avisa de que no es una descarga habitual, abre el menú de
+   esa descarga (los tres puntos) y elige **Conservar**. Si vuelve a preguntar, **Mostrar más** > **Conservar de todos modos**.
 2. Cierra Escape the Backrooms.
-3. Abre `Escape LAN - Instalar y jugar.exe`. El programa no está firmado: si Windows dice «Windows protegió su PC», pulsa
-   **Más información** y luego **Ejecutar de todas formas**. Si en su lugar avisa de que no se puede comprobar el fabricante (o
-   «editor»), pulsa **Ejecutar**.
+3. **Abre el archivo.** No hay que descomprimir ni copiar nada, y no necesita internet. Si Windows dice «Windows protegió su PC», pulsa
+   **Más información** y luego **Ejecutar de todas formas**: sale porque el programa no está firmado. Si en su lugar avisa de que no se
+   puede comprobar el fabricante (o «editor»), pulsa **Ejecutar**.
 4. Mira que la **Carpeta del juego** sea la tuya. Suele encontrarla sola; es la que contiene `Backrooms.exe`:
 
    ```
@@ -35,6 +38,8 @@ Lo hace **cada jugador** en su PC. Todos necesitan el mod y la misma versión de
    Si no aparece: en Steam, clic derecho en el juego > **Administrar** > **Explorar archivos locales** (o **Ver archivos
    locales**). Copia esa ruta y pégala en la casilla, o búscala con **Elegir la carpeta…**.
 5. Pulsa **Instalar el mod**. Al terminar dice «Listo para jugar». Si tu versión del juego no está entre las probadas, te avisa y tú decides.
+
+Ese mismo archivo sirve después para actualizar, reparar o quitar el mod: guárdalo, o vuelve a descargarlo cuando haga falta.
 
 Así queda el juego (lo nuevo, marcado con `+`):
 
@@ -57,6 +62,22 @@ EscapeTheBackrooms\
 │              └─ ETBLAN\                      este mod
 └─ Respaldos-ETBLAN\                        +  copia de lo que se cambia en cada operación
 ```
+
+<details>
+<summary>Instalarlo a mano, sin el instalador</summary>
+
+Solo si no usas otros mods de UE4SS. Si los usas, hazlo con el instalador: respeta los tuyos.
+
+1. Descarga [`Escape-LAN-a-mano.zip`](https://github.com/StevenCarrilloLoor/juego-backrooms-lan/releases/latest/download/Escape-LAN-a-mano.zip), cierra el juego y descomprímelo (clic derecho > **Extraer todo**).
+2. En Steam: clic derecho en el juego > **Administrar** > **Explorar archivos locales** (o **Ver archivos locales**). Se abre la carpeta del
+   juego. Entra en `EscapeTheBackrooms`, luego en `Binaries` y luego en `Win64`.
+3. Copia ahí **todo lo que hay dentro** de la carpeta `Copiar en Win64`: `dwmapi.dll` y la carpeta `ue4ss`. Tiene que quedar como en el
+   dibujo de arriba, sin `ETBLAN-instalado.txt` ni `Respaldos-ETBLAN`, que son del instalador.
+4. Abre el juego desde Steam.
+
+Para quitarlo, mira «Quitar». El instalador también reconoce un mod copiado a mano.
+
+</details>
 
 ## Comprobar que funciona
 
@@ -91,8 +112,9 @@ Quien se salga puede volver a entrar en la partida en curso con la misma direcci
 | No sale el panel | Abre el instalador: si falta algo, lo dice y lo arregla el botón **Reparar**. Si vuelve a pasar, puede que el antivirus haya quitado `dwmapi.dll` o `UE4SS.dll`: en **Seguridad de Windows** > **Protección contra virus y amenazas** > **Historial de protección**, busca esos nombres, elige **Acciones** > **Restaurar** y pulsa **Reparar**. Hazlo solo si el mod te lo pasó alguien de confianza. Si dice «El mod está desactivado», pulsa **Activar el mod**. Si dice «Listo para jugar», cierra los avisos del juego y vuelve al menú principal; si sigue sin salir, entra en **Ver detalles**, pulsa **Copiar los detalles** y envíaselos a quien te pasó el mod |
 | El juego no abre después de instalar, o tras una actualización del juego | Pulsa **Desinstalar**; si te pregunta por el cargador de mods, marca que también se quite. Si entonces abre, espera a una versión del mod para tu versión del juego. Si sigue sin abrir, saca `dwmapi.dll` de `EscapeTheBackrooms\Binaries\Win64` y guárdalo en otro sitio: así el juego abre sin ningún mod. Como último paso, en Steam: clic derecho en el juego > **Propiedades** > **Archivos instalados** > **Verificar integridad** |
 | Un botón del panel no responde | Cierra primero cualquier aviso del juego y pulsa otra vez, o usa F7 y F8 |
+| Windows no deja abrir el instalador de ninguna forma | Es el Control inteligente de aplicaciones de Windows 11, que bloquea programas sin firma. Puedes probar a instalarlo a mano (arriba), pero no está comprobado: también puede bloquear los archivos del mod |
 | «Hay un archivo bloqueado» | Está abierto en otro programa o marcado como «Solo lectura». Ciérralo, o quita esa marca en **Propiedades**, y repite. No se ha cambiado nada |
-| «No se pudo terminar» | Windows no dejó escribir en la carpeta del juego, y quedó como estaba. Cierra Steam y repite. Si sigue igual, puede ser tu antivirus: permite `Escape LAN - Instalar y jugar.exe` en él. Para pedir ayuda, pulsa **Ver detalles** y luego **Copiar los detalles** |
+| «No se pudo terminar» | Windows no dejó escribir en la carpeta del juego, y quedó como estaba. Cierra Steam y repite. Si sigue igual, puede ser tu antivirus: permite `Escape-LAN-Instalar.exe` en él. Para pedir ayuda, pulsa **Ver detalles** y luego **Copiar los detalles** |
 | «Quedó a medias» | Windows no dejó terminar ni devolver algún archivo. Reinicia el PC, abre el instalador y repite. La copia de lo anterior está en la carpeta `Respaldos-ETBLAN` del juego |
 | «Tus mods están en otra carpeta» | Tu `UE4SS-settings.ini` manda los mods a otro sitio y este no se cargaría. Si no usas otros mods, borra ese valor (`ModsFolderPath` o `ControllingModsTxt`), guarda el archivo y pulsa **Comprobar de nuevo** |
 | «Ya usas otro cargador de mods» | Ya hay un `dwmapi.dll` o un UE4SS distinto. El instalador no lo toca. Si no usas otros mods, saca de `Binaries\Win64` lo que haya de esta lista: `dwmapi.dll`, `UE4SS.dll`, `override.txt` y la carpeta `ue4ss`; guárdalo en otro sitio y vuelve a instalar. Si los usas, no instales este encima |
@@ -138,18 +160,18 @@ No hay juego cruzado con consolas.
 
 ## Para quien quiera compilarlo
 
-Hace falta Windows y el SDK de .NET 9. Descarga `UE4SS_v1.3.0.zip` del cargador (enlace en Créditos), extráelo en
-`investigacion\loader` y, con el juego cerrado, ejecuta en esta carpeta:
+Hace falta Windows y el SDK de .NET 9 (solo para compilar: el instalador usa .NET Framework 4.8, que ya viene con Windows). Descarga
+`UE4SS_v1.3.0.zip` del cargador (enlace en Créditos), extráelo en `investigacion\loader` y, con el juego cerrado, ejecuta en esta carpeta:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
 ```
 
-Compila el instalador, pasa sus autopruebas y arma la carpeta y el ZIP para repartir. El mod es `src\ETBLAN\Scripts\main.lua`; el
-instalador, `src\Launcher`.
+Compila el instalador, pasa sus autopruebas y deja en una carpeta los dos archivos que se reparten: `Escape-LAN-Instalar.exe` y
+`Escape-LAN-a-mano.zip`. El mod es `src\ETBLAN\Scripts\main.lua`; el instalador, `src\Launcher`.
 
 ## Créditos
 
 Cargador [UE4SS-ETB 1.3.0](https://github.com/EscapeTheBackroomsCommunity/UE4SS/releases/tag/1.3.0), con licencia MIT
-(incluida como `LICENCIA-UE4SS.txt`). Letra de los títulos: [Barlow Condensed](https://github.com/jpt/barlow), con licencia
-OFL (incluida como `LICENCIA-Barlow.txt`). Mod no oficial, sin relación con los autores del juego.
+(se instala como `ue4ss\LICENSE`). Letra de los títulos del instalador: [Barlow Condensed](https://github.com/jpt/barlow), con licencia
+OFL ([`LICENCIA-Barlow.txt`](src/Launcher/Recursos/LICENCIA-Barlow.txt)). Mod no oficial, sin relación con los autores del juego.

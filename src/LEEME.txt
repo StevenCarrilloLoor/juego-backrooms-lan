@@ -6,9 +6,9 @@ SOLO AÑADE ARCHIVOS: no reemplaza ninguno del juego ni toca tus partidas, y se 
 Si ya usas otros mods de UE4SS, lo único que cambia es su lista (mods.txt): añade una línea y guarda una copia.
 
 INSTALAR (cada jugador en su PC)
-1. Extrae este ZIP en cualquier carpeta. No lo copies dentro del juego.
+1. Descarga "Escape-LAN-Instalar.exe". Es un solo archivo: no hay que descomprimir ni copiar nada.
 2. Cierra Escape the Backrooms.
-3. Abre "Escape LAN - Instalar y jugar.exe". No está firmado: si Windows dice "Windows protegió su PC",
+3. Abre "Escape-LAN-Instalar.exe". No está firmado: si Windows dice "Windows protegió su PC",
    pulsa "Más información" y "Ejecutar de todas formas".
 4. Mira que la "Carpeta del juego" sea la tuya, la que contiene Backrooms.exe. Por ejemplo:
       C:\Program Files (x86)\Steam\steamapps\common\EscapeTheBackrooms
@@ -16,6 +16,7 @@ INSTALAR (cada jugador en su PC)
    (o Ver archivos locales). Copia esa ruta y pégala en la casilla, o búscala con "Elegir la carpeta".
 5. Pulsa "Instalar el mod". Al terminar dice "Listo para jugar".
    Si tu versión del juego no está entre las probadas, te avisa y tú decides.
+Ese mismo archivo sirve después para actualizar, reparar o quitar el mod.
 
 Así queda, dentro de la carpeta del juego:
    EscapeTheBackrooms\Binaries\Win64\
@@ -56,7 +57,7 @@ SI ALGO FALLA
 - "Hay un archivo bloqueado": está abierto en otro programa o marcado como "Solo lectura". Ciérralo, o
   quita esa marca en Propiedades, y repite. No se ha cambiado nada.
 - "No se pudo terminar": Windows no dejó escribir en la carpeta del juego, y quedó como estaba. Cierra Steam y repite.
-  Si sigue igual, puede ser tu antivirus: permite "Escape LAN - Instalar y jugar.exe" en él. Para pedir ayuda, pulsa
+  Si sigue igual, puede ser tu antivirus: permite "Escape-LAN-Instalar.exe" en él. Para pedir ayuda, pulsa
   "Ver detalles" y luego "Copiar los detalles".
 - "Quedó a medias": Windows no dejó terminar ni devolver algún archivo. Reinicia el PC, abre el instalador y repite.
   La copia de lo anterior está en la carpeta Respaldos-ETBLAN del juego.
@@ -90,7 +91,9 @@ QUITAR
 
 SIN PROBAR: desde otro PC a través de una VPN, con 3 o 4 jugadores, todos los niveles, la voz y los logros.
 
-CRÉDITOS: cargador UE4SS-ETB 1.3.0, licencia MIT (LICENCIA-UE4SS.txt). Letra Barlow Condensed, licencia OFL
-(LICENCIA-Barlow.txt).
+DESCARGAR Y AYUDA: https://github.com/StevenCarrilloLoor/juego-backrooms-lan
+
+CRÉDITOS: cargador UE4SS-ETB 1.3.0, licencia MIT (se instala como ue4ss\LICENSE). Letra Barlow Condensed, licencia OFL
+(https://openfontlicense.org).
 https://github.com/EscapeTheBackroomsCommunity/UE4SS/releases/tag/1.3.0
 Mod no oficial, sin relación con los autores del juego.

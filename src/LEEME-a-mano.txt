@@ -1,0 +1,32 @@
+﻿ESCAPE THE BACKROOMS LAN @VERSION@ - PONERLO A MANO
+Lo normal es usar el instalador, que hace todo esto solo:
+https://github.com/StevenCarrilloLoor/juego-backrooms-lan
+
+Esto es por si Windows no te deja abrirlo. SOLO SI NO USAS OTROS MODS DE UE4SS: si los usas, pon el mod con el
+instalador, porque copiar encima cambiaría tu lista de mods y tu configuración.
+
+PONERLO
+1. Cierra Escape the Backrooms.
+2. En Steam: clic derecho en el juego > Administrar > Explorar archivos locales (o Ver archivos locales).
+   Se abre la carpeta del juego. Entra en EscapeTheBackrooms, luego en Binaries y luego en Win64.
+3. Copia ahí TODO LO QUE HAY DENTRO de la carpeta "Copiar en Win64". Tiene que quedar así:
+      EscapeTheBackrooms\EscapeTheBackrooms\Binaries\Win64\
+         Backrooms-Win64-Shipping.exe     (ya estaba)
+         dwmapi.dll
+         ue4ss\
+            UE4SS.dll
+            UE4SS-settings.ini
+            LICENSE
+            Mods\
+               mods.txt
+               shared\
+               ETBLAN\
+4. Abre el juego desde Steam. En el menú principal, a la derecha, sale el panel "JUGAR POR LAN / VPN".
+
+No reemplaza ningún archivo del juego ni toca tus partidas.
+
+QUITARLO
+Con el juego cerrado, borra de esa misma carpeta Win64 el archivo dwmapi.dll y la carpeta ue4ss.
+
+Cómo se juega, qué hacer si algo falla y qué no se ha probado: en la página de arriba.
+Cargador UE4SS-ETB 1.3.0, licencia MIT (ue4ss\LICENSE). Mod no oficial, sin relación con los autores del juego.
