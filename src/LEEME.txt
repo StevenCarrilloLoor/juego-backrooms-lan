@@ -16,7 +16,7 @@ INSTALAR (cada jugador en su PC)
    (o Ver archivos locales). Copia esa ruta y pégala en la casilla, o búscala con "Elegir la carpeta".
 5. Pulsa "Instalar el mod". Al terminar dice "Listo para jugar".
    Si tu versión del juego no está entre las probadas, te avisa y tú decides.
-Ese mismo archivo sirve después para actualizar, reparar o quitar el mod.
+Ese mismo archivo sirve después para reparar o quitar el mod. Para actualizarlo, descarga el nuevo.
 
 Así queda, dentro de la carpeta del juego:
    EscapeTheBackrooms\Binaries\Win64\

@@ -39,7 +39,7 @@ Lo hace **cada jugador** en su PC. Todos necesitan el mod y la misma versión de
    locales**). Copia esa ruta y pégala en la casilla, o búscala con **Elegir la carpeta…**.
 5. Pulsa **Instalar el mod**. Al terminar dice «Listo para jugar». Si tu versión del juego no está entre las probadas, te avisa y tú decides.
 
-Ese mismo archivo sirve después para actualizar, reparar o quitar el mod: guárdalo, o vuelve a descargarlo cuando haga falta.
+Ese mismo archivo sirve después para reparar o quitar el mod: guárdalo, o vuelve a descargarlo cuando haga falta.
 
 Así queda el juego (lo nuevo, marcado con `+`):
 
@@ -93,7 +93,8 @@ Si el juego enseña antes un aviso o su contrato de licencia, ciérralo primero:
 
 1. Todos se conectan a la misma red: la de casa o la misma VPN.
 2. **Quien crea la sala** pulsa **CREAR SALA LAN** (F7) y pasa su dirección a los demás. El botón **Ver mi dirección** del
-   instalador la enseña: pulsa **Copiar** en la red que compartes con ellos. Si Windows pregunta si permites el juego en la red, marca las redes privadas y las públicas.
+   instalador la enseña: pulsa **Copiar** en la red que compartes con ellos. Sin el instalador, mírala en la ventana de tu VPN: es la dirección
+   de tu PC en esa red. Si Windows pregunta si permites el juego en la red, marca las redes privadas y las públicas.
 3. **Los demás** escriben esa dirección, por ejemplo `10.147.20.5`, y pulsan **UNIRSE POR IP** (F8).
 4. En la sala, los que entraron pulsan **Ready up** (**Preparado**). Quien la creó elige su partida, o crea una nueva con un
    nombre, y pulsa **Start game** (**Empezar partida**).
@@ -136,11 +137,13 @@ No hace falta apagar el cortafuegos ni abrir puertos del router.
 
 ## Actualizar
 
-Cierra el juego, abre el instalador nuevo y pulsa **Actualizar a la 0.3.1**. Vale para la 0.3.0 y no hace
+Descarga el instalador otra vez con el enlace de arriba, cierra el juego, ábrelo y pulsa **Actualizar a la 0.3.1**. Vale para la 0.3.0 y no hace
 falta desinstalar antes. Se cambia el mod, se conservan `config.txt` y `UE4SS-settings.ini`, y queda una copia de lo anterior
 en `Respaldos-ETBLAN`. Conviene que todos tengan la misma versión.
 
 ## Quitar
+
+Con el juego cerrado, abre el instalador. Abajo a la derecha están:
 
 - **Desactivar el mod**: el juego abre sin el panel, pero el mod sigue instalado. Se vuelve a poner con **Activar el mod**.
 - **Desinstalar**: quita el mod, y también el cargador si lo puso este instalador y no tienes otros mods. Si no sabe quién lo puso,
